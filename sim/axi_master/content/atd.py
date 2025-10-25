@@ -1,28 +1,28 @@
 import math
 
 FIELD_SPECS = [
-    ("atd_type", 4), # 4
-    ("atd_id", 9), # 13
-    ("tid", 8), # 21
-    ("tunq", 1), # 22
-    ("trt", 1), # 23
-    ("tsize", 3), # 26
-    ("strb", 8), # 34
-    ("wpat", 3), # 37
-    ("brk", 1), # 38
-    ("dlen", 8), # 46
-    ("next", 14), # 60
-    ("rsvd", 4), # 64
-    ("addr", 64),
+    ("atd_type", 4), #4
+    ("atd_id", 9), #13
+    ("tid", 8), #21
+    ("tunq", 1), #22
+    ("trt", 1), #23
+    ("tsize", 3), #26
+    ("strb", 8), #34
+    ("wpat", 3), #37
+    ("brk", 1), #  38
+    ("dlen", 8), #46
+    ("next", 14), #60
+    ("rsvd", 4), #64
+    ("addr", 64), #128
 ]
 
 ATD_TYPE_GENERIC = 0x0
 
-ATD_TRX_TYPE_READ = 0x0
-ATD_TRX_TYPE_WRITE = 0x1
+ATD_TRX_TYPE_READ = 0
+ATD_TRX_TYPE_WRITE = 1
 
-ATR_TYPE_WRITE_RESULT = 0
-ATR_TYPE_READ_RESULT = 1
+ATR_TYPE_WRITE_RESULT = 0x0
+ATR_TYPE_READ_RESULT = 0x1
 
 class ATD:
     def __init__(self, 
@@ -90,9 +90,10 @@ class ATD:
     
 class WriteATD(ATD):
     def __init__(self,
+        atd_id = 0,
         tid = 0,
         tunq = 0,
-        tsize = 8,
+        tsize = 1,
         strb = 0,
         wpat = 0,
         brk = 0,
@@ -103,7 +104,7 @@ class WriteATD(ATD):
     ):
         super().__init__(
             atd_type = ATD_TYPE_GENERIC,
-            atd_id = tid,
+            atd_id = atd_id,
             tid = tid,
             tunq = tunq,
             trt = ATD_TRX_TYPE_WRITE,
@@ -111,7 +112,7 @@ class WriteATD(ATD):
             strb = strb,
             wpat = wpat,
             brk = brk,
-            dlen = int(math.ceil(len(data) / tsize)),
+            dlen = int(math.ceil(len(data) / (tsize * 8))),
             next = next,
             rsvd = rsvd,
             addr = addr,
@@ -120,9 +121,10 @@ class WriteATD(ATD):
 
 class ReadATD(ATD):
     def __init__(self,
+        atd_id = 0,
         tid = 0,
         tunq = 0,
-        tsize = 8,
+        tsize = 1,
         brk = 0,
         dlen = 0,
         next = 0,
@@ -131,7 +133,7 @@ class ReadATD(ATD):
     ):
         super().__init__(
             atd_type = ATD_TYPE_GENERIC,
-            atd_id = tid,
+            atd_id = atd_id,
             tid = tid,
             tunq = tunq,
             trt = ATD_TRX_TYPE_READ,
@@ -145,3 +147,14 @@ class ReadATD(ATD):
             addr = addr,
             data = []
         )
+
+def package_atds(atds):
+    bitstrings = []
+    offset = 0
+    for i in range(len(atds)):
+        atd = atds[i]
+        offset += len(atd.to_bitstring()) * 4
+        atd.next = offset if i + 1 < len(atds) else 0x0000
+        atd.brk = 1 if i + 1 == len(atds) else atd.brk
+        bitstrings += atd.to_bitstring()
+    return bitstrings

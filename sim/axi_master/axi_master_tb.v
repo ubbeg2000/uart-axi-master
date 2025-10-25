@@ -74,7 +74,6 @@ module axi_master_tb;
         .en(en),
 
         .instr_exec(instr_exec),
-        .instr_done(instr_done),
         .instr_busy(instr_busy),
         .instr_brk(instr_brk),
         .instr_end(instr_end),

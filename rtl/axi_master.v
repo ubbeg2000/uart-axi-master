@@ -11,7 +11,6 @@ module axi_master #(
 
     // control and status signals
     input instr_exec,
-    output instr_done,
     output instr_busy,
     output instr_brk,
     output instr_end,
@@ -41,6 +40,8 @@ module axi_master #(
     output wvalid,
     input wready,
     output [AXI_DATA_W-1:0] wdata,
+    output wlast,
+    output [$clog2(AXI_DATA_W)-1:0] wstrobe,
 
     input bvalid,
     output bready,
@@ -56,14 +57,17 @@ localparam WAIT_RESP = 4'b0110;
 localparam STORE = 4'b0111;
 localparam HALTED = 4'b1000;
 
-localparam FETCH_INIT = 3'b00;
-localparam FETCH_DW1  = 3'b01;
-localparam FETCH_DW2  = 3'b10;
-localparam FETCH_DW3  = 3'b11;
+localparam FETCH_INIT = 3'b000;
+localparam FETCH_DW1  = 3'b001;
+localparam FETCH_DW2  = 3'b010;
+localparam FETCH_DW3  = 3'b011;
 
-localparam SEND_DATA_FETCH_DW1 = 3'b00;
-localparam SEND_DATA_FETCH_DW2 = 3'b01;
-localparam SEND_DATA_WRITE     = 3'b10;
+localparam SEND_DATA_FETCH_DW1 = 3'b000;
+localparam SEND_DATA_FETCH_DW2 = 3'b001;
+localparam SEND_DATA_WRITE     = 3'b010;
+
+localparam READ_DATA_WAIT = 3'b000;
+localparam READ_DATA_ACK  = 3'b001;
 
 reg [3:0] state, next_state;
 reg [2:0] substate, next_substate;
@@ -84,6 +88,7 @@ wire [64:0] atd_addr_field = atd[127:64];
 wire fetch_done;
 wire req_done;
 wire send_done;
+wire read_done;
 
 wire halt_exec = atd_brk | atd_next == 14'h0000;
 
@@ -107,8 +112,8 @@ always @(*) begin
         end
 
         REQ : begin
-            next_state = req_done ? (atd_trxt ? SEND_DATA : WAIT_DATA) : REQ;
-            next_substate = req_done & atd_trxt ? SEND_DATA_FETCH_DW1 : 3'b000;
+            next_state    = req_done ? (atd_trxt ? SEND_DATA : WAIT_DATA) : REQ;
+            next_substate = req_done ? (atd_trxt ? SEND_DATA_FETCH_DW1 : READ_DATA_WAIT) : 3'b000;
         end
         
         SEND_DATA : begin
@@ -121,8 +126,16 @@ always @(*) begin
             endcase
         end
 
+        WAIT_DATA : begin
+            next_state = read_done ? WAIT_RESP : WAIT_DATA;
+            case (substate)
+                READ_DATA_WAIT : next_substate = rvalid ? READ_DATA_ACK : READ_DATA_WAIT;
+                READ_DATA_ACK  : next_substate = READ_DATA_WAIT;
+                default        : next_substate = substate;
+            endcase
+        end
+
         WAIT_RESP : next_state = halt_exec ? HALTED : FETCH;
-        WAIT_DATA : next_state = WAIT_DATA; // TODO: figure out this
         STORE     : next_state = IDLE; // TODO: figure out this
         HALTED    : next_state = HALTED; // TODO: figure out this
         default   : next_state = IDLE;
@@ -276,9 +289,31 @@ end
 assign send_done = state == SEND_DATA & substate == SEND_DATA_WRITE & wready & send_data_write_done;
 assign wdata     = state == SEND_DATA & substate == SEND_DATA_WRITE ? wdata_buffer[send_data_cnt << 2] : {AXI_DATA_W{1'b0}};
 assign wvalid    = state == SEND_DATA & substate == SEND_DATA_WRITE;
+assign wlast     = state == SEND_DATA & substate == SEND_DATA_WRITE & send_data_write_done;
+assign wstrobe   = 1 << (atd_tsize + 1) - 1;
 
 // Wait response logic
 assign bready = state == WAIT_DATA & bvalid;
+
+// Read data logic
+reg [7:0] read_data_cnt, next_read_data_cnt;
+
+always @(posedge clk ) begin
+    if (~rstn) begin
+        read_data_cnt <= 8'h00;
+    end
+    else begin
+        if (state == WAIT_DATA & substate == READ_DATA_ACK & rvalid) begin
+            read_data_cnt <= read_data_cnt + 1;
+        end
+        else begin
+            read_data_cnt <= read_data_cnt;
+        end
+    end
+end
+
+assign read_done = read_data_cnt == atd_dlen - 1;
+assign rready = state == WAIT_DATA & substate == READ_DATA_ACK & rvalid;
 
 // Drive memory access
 assign mem_reading = state == FETCH | (state == SEND_DATA & (substate == SEND_DATA_FETCH_DW1 | substate == SEND_DATA_FETCH_DW2));
@@ -301,5 +336,10 @@ always @(*) begin
         default   : mem_wr_data = 14'h0000;
     endcase
 end
+
+// Drive status signals
+assign instr_busy = state != IDLE & state != HALTED;
+assign instr_brk  = atd_brk & state == HALTED;
+assign instr_end  = atd_next == 14'h0000 & state == HALTED;
     
 endmodule

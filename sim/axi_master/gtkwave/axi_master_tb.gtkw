@@ -1,15 +1,15 @@
 [*]
 [*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
-[*] Sat Oct 25 10:33:29 2025
+[*] Sat Oct 25 19:23:22 2025
 [*]
 [dumpfile] "/Users/elkhanjb/Code/uart-axi-master/axi_master_tb.vcd"
-[dumpfile_mtime] "Sat Oct 25 10:31:54 2025"
-[dumpfile_size] 17181
+[dumpfile_mtime] "Sat Oct 25 19:21:43 2025"
+[dumpfile_size] 17919
 [savefile] "/Users/elkhanjb/Code/uart-axi-master/sim/axi_master/gtkwave/axi_master_tb.gtkw"
-[timestart] 89360
-[size] 1472 828
-[pos] -1 -1
-*-14.224701 136360 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[timestart] 183400
+[size] 1472 920
+[pos] -1 -2
+*-16.224701 305000 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 [markername] AA
 [markername] BB
 [markername] CC
@@ -41,7 +41,7 @@
 [sst_width] 255
 [signals_width] 234
 [sst_expanded] 1
-[sst_vpaned_height] 271
+[sst_vpaned_height] 310
 @28
 axi_master_tb.dut.clk
 axi_master_tb.dut.rstn
@@ -69,15 +69,16 @@ axi_master_tb.dut.atd_data_ctr[7:0]
 @28
 axi_master_tb.dut.fetch_done
 axi_master_tb.dut.req_done
-@29
 axi_master_tb.dut.send_done
+axi_master_tb.dut.read_done
+@22
+axi_master_tb.dut.read_data_cnt[7:0]
 @200
 -
 -Intruction Channel
 @28
 axi_master_tb.dut.instr_brk
 axi_master_tb.dut.instr_busy
-axi_master_tb.dut.instr_done
 axi_master_tb.dut.instr_end
 axi_master_tb.dut.instr_exec
 @200
@@ -145,6 +146,15 @@ axi_master_tb.dut.wdata[63:0]
 @28
 axi_master_tb.dut.wready
 axi_master_tb.dut.wvalid
+@200
+-
+-AXI Read Channel
+@22
+axi_master_tb.dut.rdata[63:0]
+@28
+axi_master_tb.dut.rready
+@29
+axi_master_tb.dut.rvalid
 @200
 -
 -ATD Breakdown
