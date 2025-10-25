@@ -1,0 +1,176 @@
+[*]
+[*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
+[*] Sat Oct 25 10:33:29 2025
+[*]
+[dumpfile] "/Users/elkhanjb/Code/uart-axi-master/axi_master_tb.vcd"
+[dumpfile_mtime] "Sat Oct 25 10:31:54 2025"
+[dumpfile_size] 17181
+[savefile] "/Users/elkhanjb/Code/uart-axi-master/sim/axi_master/gtkwave/axi_master_tb.gtkw"
+[timestart] 89360
+[size] 1472 828
+[pos] -1 -1
+*-14.224701 136360 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[markername] AA
+[markername] BB
+[markername] CC
+[markername] DD
+[markername] EE
+[markername] FF
+[markername] GG
+[markername] HH
+[markername] II
+[markername] JJ
+[markername] KK
+[markername] LL
+[markername] MM
+[markername] NN
+[markername] OO
+[markername] PP
+[markername] QQ
+[markername] RR
+[markername] SS
+[markername] TT
+[markername] UU
+[markername] VV
+[markername] WW
+[markername] XX
+[markername] YY
+[markername] ZZ
+[treeopen] axi_master_tb.
+[treeopen] axi_master_tb.dut.
+[sst_width] 255
+[signals_width] 234
+[sst_expanded] 1
+[sst_vpaned_height] 271
+@28
+axi_master_tb.dut.clk
+axi_master_tb.dut.rstn
+@200
+-
+-Internal State
+@c02028
+^1 /Users/elkhanjb/Code/uart-axi-master/sim/axi_master/gtkwave/state.gtkw
+axi_master_tb.dut.state[3:0]
+@2028
+^1 /Users/elkhanjb/Code/uart-axi-master/sim/axi_master/gtkwave/state.gtkw
+(0)axi_master_tb.dut.state[3:0]
+^1 /Users/elkhanjb/Code/uart-axi-master/sim/axi_master/gtkwave/state.gtkw
+(1)axi_master_tb.dut.state[3:0]
+^1 /Users/elkhanjb/Code/uart-axi-master/sim/axi_master/gtkwave/state.gtkw
+(2)axi_master_tb.dut.state[3:0]
+^1 /Users/elkhanjb/Code/uart-axi-master/sim/axi_master/gtkwave/state.gtkw
+(3)axi_master_tb.dut.state[3:0]
+@1401200
+-group_end
+@28
+axi_master_tb.dut.substate[2:0]
+@22
+axi_master_tb.dut.atd_data_ctr[7:0]
+@28
+axi_master_tb.dut.fetch_done
+axi_master_tb.dut.req_done
+@29
+axi_master_tb.dut.send_done
+@200
+-
+-Intruction Channel
+@28
+axi_master_tb.dut.instr_brk
+axi_master_tb.dut.instr_busy
+axi_master_tb.dut.instr_done
+axi_master_tb.dut.instr_end
+axi_master_tb.dut.instr_exec
+@200
+-
+-Memory Channel
+@28
+axi_master_tb.dut.mem_en
+axi_master_tb.dut.mem_rw
+@22
+axi_master_tb.dut.mem_addr[13:0]
+@c00022
+axi_master_tb.dut.mem_rd_data[31:0]
+@28
+(0)axi_master_tb.dut.mem_rd_data[31:0]
+(1)axi_master_tb.dut.mem_rd_data[31:0]
+(2)axi_master_tb.dut.mem_rd_data[31:0]
+(3)axi_master_tb.dut.mem_rd_data[31:0]
+(4)axi_master_tb.dut.mem_rd_data[31:0]
+(5)axi_master_tb.dut.mem_rd_data[31:0]
+(6)axi_master_tb.dut.mem_rd_data[31:0]
+(7)axi_master_tb.dut.mem_rd_data[31:0]
+(8)axi_master_tb.dut.mem_rd_data[31:0]
+(9)axi_master_tb.dut.mem_rd_data[31:0]
+(10)axi_master_tb.dut.mem_rd_data[31:0]
+(11)axi_master_tb.dut.mem_rd_data[31:0]
+(12)axi_master_tb.dut.mem_rd_data[31:0]
+(13)axi_master_tb.dut.mem_rd_data[31:0]
+(14)axi_master_tb.dut.mem_rd_data[31:0]
+(15)axi_master_tb.dut.mem_rd_data[31:0]
+(16)axi_master_tb.dut.mem_rd_data[31:0]
+(17)axi_master_tb.dut.mem_rd_data[31:0]
+(18)axi_master_tb.dut.mem_rd_data[31:0]
+(19)axi_master_tb.dut.mem_rd_data[31:0]
+(20)axi_master_tb.dut.mem_rd_data[31:0]
+(21)axi_master_tb.dut.mem_rd_data[31:0]
+(22)axi_master_tb.dut.mem_rd_data[31:0]
+(23)axi_master_tb.dut.mem_rd_data[31:0]
+(24)axi_master_tb.dut.mem_rd_data[31:0]
+(25)axi_master_tb.dut.mem_rd_data[31:0]
+(26)axi_master_tb.dut.mem_rd_data[31:0]
+(27)axi_master_tb.dut.mem_rd_data[31:0]
+(28)axi_master_tb.dut.mem_rd_data[31:0]
+(29)axi_master_tb.dut.mem_rd_data[31:0]
+(30)axi_master_tb.dut.mem_rd_data[31:0]
+(31)axi_master_tb.dut.mem_rd_data[31:0]
+@1401200
+-group_end
+@22
+axi_master_tb.dut.mem_wr_data[31:0]
+@200
+-
+-AXI Address Write Channel
+@22
+axi_master_tb.dut.awaddr[63:0]
+axi_master_tb.dut.awlen[7:0]
+axi_master_tb.dut.awsize[5:0]
+@28
+axi_master_tb.dut.awready
+axi_master_tb.dut.awvalid
+@200
+-
+-AXI Write Channel
+@22
+axi_master_tb.dut.wdata[63:0]
+@28
+axi_master_tb.dut.wready
+axi_master_tb.dut.wvalid
+@200
+-
+-ATD Breakdown
+@22
+axi_master_tb.dut.atd_addr[13:0]
+@28
+axi_master_tb.dut.atd_brk
+@22
+axi_master_tb.dut.atd_dlen[7:0]
+axi_master_tb.dut.atd_id[8:0]
+axi_master_tb.dut.atd_next[13:0]
+axi_master_tb.dut.atd_strb[7:0]
+axi_master_tb.dut.atd_tid[7:0]
+@28
+axi_master_tb.dut.atd_trxt
+axi_master_tb.dut.atd_tsize[2:0]
+axi_master_tb.dut.atd_tunq
+@22
+axi_master_tb.dut.atd_type[3:0]
+@28
+axi_master_tb.dut.atd_wpat[2:0]
+@22
+axi_master_tb.dut.atd_addr_field[64:0]
+@28
+axi_master_tb.dut.fetch_done
+@22
+axi_master_tb.dut.atd_tid[7:0]
+[pattern_trace] 1
+[pattern_trace] 0
