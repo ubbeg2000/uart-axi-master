@@ -85,6 +85,8 @@ wire [7:0]  atd_dlen       = atd[45:38];
 wire [13:0] atd_next       = atd[59:46];
 wire [64:0] atd_addr_field = atd[127:64];
 
+wire write_trx = atd_trxt;
+
 wire fetch_done;
 wire req_done;
 wire send_done;
@@ -92,7 +94,7 @@ wire read_done;
 
 wire halt_exec = atd_brk | atd_next == 14'h0000;
 
-// main FSM
+// main block state machine
 always @(*) begin
     case (state)
         IDLE: begin
@@ -112,8 +114,8 @@ always @(*) begin
         end
 
         REQ : begin
-            next_state    = req_done ? (atd_trxt ? SEND_DATA : WAIT_DATA) : REQ;
-            next_substate = req_done ? (atd_trxt ? SEND_DATA_FETCH_DW1 : READ_DATA_WAIT) : 3'b000;
+            next_state    = req_done ? (write_trx ? SEND_DATA : WAIT_DATA) : REQ;
+            next_substate = req_done ? (write_trx ? SEND_DATA_FETCH_DW1 : READ_DATA_WAIT) : 3'b000;
         end
         
         SEND_DATA : begin
@@ -137,7 +139,7 @@ always @(*) begin
 
         WAIT_RESP : next_state = halt_exec ? HALTED : FETCH;
         STORE     : next_state = IDLE; // TODO: figure out this
-        HALTED    : next_state = HALTED; // TODO: figure out this
+        HALTED    : next_state = instr_exec ? FETCH : HALTED;
         default   : next_state = IDLE;
     endcase
 end

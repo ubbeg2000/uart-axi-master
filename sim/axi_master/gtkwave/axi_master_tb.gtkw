@@ -1,14 +1,14 @@
 [*]
 [*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
-[*] Sat Oct 25 19:23:22 2025
+[*] Sat Oct 25 19:32:50 2025
 [*]
 [dumpfile] "/Users/elkhanjb/Code/uart-axi-master/axi_master_tb.vcd"
-[dumpfile_mtime] "Sat Oct 25 19:21:43 2025"
-[dumpfile_size] 17919
+[dumpfile_mtime] "Sat Oct 25 19:32:22 2025"
+[dumpfile_size] 17112
 [savefile] "/Users/elkhanjb/Code/uart-axi-master/sim/axi_master/gtkwave/axi_master_tb.gtkw"
 [timestart] 183400
-[size] 1472 920
-[pos] -1 -2
+[size] 1472 828
+[pos] -1 -1
 *-16.224701 305000 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 [markername] AA
 [markername] BB
@@ -146,6 +146,9 @@ axi_master_tb.dut.wdata[63:0]
 @28
 axi_master_tb.dut.wready
 axi_master_tb.dut.wvalid
+axi_master_tb.dut.wlast
+@23
+axi_master_tb.dut.wstrobe[5:0]
 @200
 -
 -AXI Read Channel
@@ -153,7 +156,6 @@ axi_master_tb.dut.wvalid
 axi_master_tb.dut.rdata[63:0]
 @28
 axi_master_tb.dut.rready
-@29
 axi_master_tb.dut.rvalid
 @200
 -
